@@ -17,7 +17,47 @@ Pure PHP web app to display data from an Arduino weather station.
 - Display weather information through a simple web interface.
 
 ## Project Structure
-...
+```text
+weather-station-php/
+│
+├── docker-compose.yml
+├── Dockerfile
+├── README.md
+│
+├── database/
+│   ├── schema.sql
+│   └── datos_prueba.sql
+│
+├── public/
+│   ├── index.php
+│   └── assets/
+│       └── css/
+│           └── style.css
+│
+├── app/
+│   ├── config/
+│   │   └── database.php
+│   │
+│   ├── models/
+│   │   └── Weather.php
+│   │
+│   ├── controllers/
+│   │   └── WeatherController.php
+│   │
+│   ├── views/
+│   │   ├── dashboard.php
+│   │   └── components/
+│   │       ├── header.php
+│   │       ├── footer.php
+│   │       ├── latest-data.php
+│   │       └── statistics.php
+│   │
+│   └── services/
+│       └── StatisticsService.php
+│
+└── docs/
+    └── manual.md
+```
 
 ### Members
 - Arnau Farreras
