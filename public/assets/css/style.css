@@ -1,0 +1,42 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+.contenidor {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 8px;
+    color: #0369a1;
+}
+
+p {
+    line-height: 1.5;
+}
+
+.targeta {
+    margin-top: 24px;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+.targeta h2 {
+    margin-top: 0;
+}
+
+footer {
+    margin-top: 24px;
+    color: #64748b;
+}

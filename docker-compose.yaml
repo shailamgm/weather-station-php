@@ -1,0 +1,44 @@
+services:
+  web:  # creates the apache and php server
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: weather_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/var/www/html
+    environment:  # database connection credentials
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: weather_station
+      DB_USER: weather_user
+      DB_PASSWORD: weather_pass
+    depends_on: # waits for mysql to be ready before starting the web application
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:   # creates the mysql server
+    image: mysql:9.7
+    container_name: weather_db
+    environment:  # connection credentials
+      MYSQL_DATABASE: weather_station
+      MYSQL_USER: weather_user
+      MYSQL_PASSWORD: weather_pass
+      MYSQL_ROOT_PASSWORD: root
+    ports:  # allows access from the host machine
+      - "3306:3306"
+    volumes:  # preserves mysql data even if the container restarts
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'mysqladmin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD} --silent' # CHANGE PASSWORD
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
