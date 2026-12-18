@@ -6,7 +6,7 @@ Pure PHP web app to display data from an Arduino weather station.
 - HTML / CSS
 - Docker
 - XAMPP
-- SQL
+- MySQL (v9.7)
 - Arduino
 - Git
 
@@ -39,10 +39,10 @@ weather-station-php/
 │   │   └── database.php
 │   │
 │   ├── models/
-│   │   └── Weather.php
+│   │   └── weather.php
 │   │
 │   ├── controllers/
-│   │   └── WeatherController.php
+│   │   └── weatherController.php
 │   │
 │   ├── views/
 │   │   ├── dashboard.php
@@ -53,7 +53,7 @@ weather-station-php/
 │   │       └── statistics.php
 │   │
 │   └── services/
-│       └── StatisticsService.php
+│       └── statisticsService.php
 │
 └── docs/
     └── manual.md
