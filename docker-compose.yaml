@@ -5,40 +5,56 @@ services:
       dockerfile: Dockerfile
     container_name: weather_web
     ports:
-      - "8080:80"
+      - "${WEB_PORT}:80"
     volumes:
-      - ./:/var/www/html
+      - ./app:/var/www/html
     environment:  # database connection credentials
       DB_HOST: db
       DB_PORT: 3306
-      DB_NAME: weather_station
-      DB_USER: weather_user
-      DB_PASSWORD: weather_pass
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      TZ: ${TZ}
     depends_on: # waits for mysql to be ready before starting the web application
       db:
         condition: service_healthy
     restart: unless-stopped
 
   db:   # creates the mysql server
-    image: mysql:9.7
+    build: ./database/mysql
     container_name: weather_db
     environment:  # connection credentials
-      MYSQL_DATABASE: weather_station
-      MYSQL_USER: weather_user
-      MYSQL_PASSWORD: weather_pass
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      TZ: ${TZ}
     ports:  # allows access from the host machine
-      - "3306:3306"
+      - "${DB_PORT}:3306"
     volumes:  # preserves mysql data even if the container restarts
-      - mysql_data:/var/lib/mysql
+      - ./database/data:/var/lib/mysql
     healthcheck:
       test:
         - CMD-SHELL
-        - 'mysqladmin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD} --silent' # CHANGE PASSWORD
+        - 'mysql -h 127.0.0.1 -u$${MYSQL_USER} -p$${MYSQL_PASSWORD} -e "SELECT 1 FROM reading LIMIT 1" $${MYSQL_DATABASE}'
       interval: 5s
       timeout: 5s
       retries: 20
+      start_period: 30s
     restart: unless-stopped
 
+  phpmyadmin:   # database web manager
+    image: phpmyadmin:5.2
+    container_name: weather_pma
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      TZ: ${TZ}
+    ports:
+      - "${PMA_PORT}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
 volumes:
   mysql_data:
