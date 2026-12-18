@@ -1,3 +1,5 @@
+![Development](https://img.shields.io/badge/PROJECT-In_Development-orange?style=for-the-badge)
+
 # Weather Station - Arduino and PHP
 Pure PHP web app to display data from an Arduino weather station.
 
